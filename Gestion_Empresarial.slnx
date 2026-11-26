@@ -1,0 +1,13 @@
+<Solution>
+  <Project Path="Datos/Datos.csproj" />
+  <Project Path="Entidades/Entidades.csproj" Id="d6257496-b076-4cc6-a0eb-169d97a17fff" />
+  <Project Path="logica/logica.csproj">
+    <BuildDependency Project="Datos/Datos.csproj" />
+    <BuildDependency Project="Entidades/Entidades.csproj" />
+  </Project>
+  <Project Path="pruebas/pruebas.csproj" Id="d947eb4f-b755-4f48-9f31-ae21b747e81f">
+    <BuildDependency Project="Datos/Datos.csproj" />
+    <BuildDependency Project="logica/logica.csproj" />
+  </Project>
+  <Project Path="WinFormsApp1/vista.csproj" />
+</Solution>
