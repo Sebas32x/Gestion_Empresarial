@@ -3,6 +3,7 @@ using logica;
 using logica.operaciones;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
+using System.DirectoryServices;
 
 namespace WinFormsApp1
 {
@@ -979,27 +980,65 @@ namespace WinFormsApp1
 
         private void obtenerProductosDeFacturas(int id_factura_seleccionada)
         {
-            operaciones_Factura ope_f = new();
-
-            DataTable delta = ope_f.ObtenerProductosFacturados(id_factura_seleccionada);
-            List<Detalle_Notas_Credito_Clientes> lineas_de_detalles = new();
-            foreach (DataRow fila in delta.Rows)
+            try
             {
-                Detalle_Notas_Credito_Clientes detalle = new Detalle_Notas_Credito_Clientes();
-                detalle.ConstruirDesdeDataRow(fila);
-                lineas_de_detalles.Add(detalle);
+                //cargamos la informacion de productos de la factura unas listas globales
+                //siguiente, utilizar esa informacion para cargar lineas validas en los detalles del remito.
+                operaciones_Factura ope_f = new();
+
+                DataTable delta = ope_f.ObtenerProductosFacturados(id_factura_seleccionada);
+                List<Detalle_Notas_Credito_Clientes> lineas_de_detalles = new();
+                foreach (DataRow fila in delta.Rows)
+                {
+                    Detalle_Notas_Credito_Clientes detalle = new Detalle_Notas_Credito_Clientes();
+                    detalle.ConstruirDesdeDataRow(fila);
+                    lineas_de_detalles.Add(detalle);
+                }
+                productos_en_factura = lineas_de_detalles;
+                lineas_para_notas_credito = lineas_de_detalles;
+
+                //foreach (Detalle_Notas_Credito_Clientes linea in lineas_de_detalles)
+                //{
+                //    // Aquí puedes acceder a las propiedades de cada línea de detalle
+
+                //}
             }
-            productos_en_factura = lineas_de_detalles;
-            lineas_para_notas_credito = lineas_de_detalles;
+            catch (Exception)
+            {
 
-            //foreach (Detalle_Notas_Credito_Clientes linea in lineas_de_detalles)
-            //{
-            //    // Aquí puedes acceder a las propiedades de cada línea de detalle
-
-            //}
+                MessageBox.Show("Algo salio mal al tratar de recupoerar la lista de productos facturados en esta factura");
+            }
 
         }
 
+        private int ObtenerIndiceProductoEnLista(int id_producto)
+        {
+            try
+            {
+                int index = 0;
+                foreach (Detalle_Notas_Credito_Clientes delta in productos_en_factura)
+                {
+                    if (delta.ID_Producto == id_producto)
+                    {
+                        return index;
+                    }
+                    else
+                    {
+                        index++;
+                    }
+                }
+                throw new Exception("Ese producto no estaba incluido en la factura original");
+            }
+            catch (Exception e)
+            {
+
+                throw e;
+            }
+        }
+        //private void ObtenerIdFacturaSeleccionada()
+        //{
+        //    dtg_Facturas_de_ventas[ID]
+        //}
         private void cargarLosDataGridView()
         {
             lista_notas_credito.Clear();
@@ -1050,7 +1089,7 @@ namespace WinFormsApp1
             if (dtg_Nota_Credito.SelectedRows.Count > 0)
             {
                 int id_seleccionado = (int)dtg_Nota_Credito["ID_Nota_Credito_Clientes", dtg_Nota_Credito.SelectedRows[0].Index].Value;
-                
+
 
                 lista_notas_credito_detalles = new logica.operaciones.operaciones_Detalle_Notas_Credito_Clientes().Listar();
                 if (lista_notas_credito_detalles.Rows.Count > 0)
@@ -1071,6 +1110,26 @@ namespace WinFormsApp1
         private void dtg_Nota_Credito_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+
+        private void domainUpDown1_SelectedItemChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmb_in_producto_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btn_Notas_nueva_Click(object sender, EventArgs e)
+        {
+            
         }
     }
 }

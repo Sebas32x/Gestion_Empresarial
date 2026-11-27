@@ -94,15 +94,18 @@ namespace WinFormsApp1
             timer_proceso_nuevo_cliente = new System.Windows.Forms.Timer(components);
             grp_contenedor_nota_de_credito = new GroupBox();
             panel1 = new Panel();
-            comboBox1 = new ComboBox();
-            button4 = new Button();
-            btn_nota_crear = new Button();
+            btn_Notas_eliminar = new Button();
+            btn_Notas_eliminar_linea = new Button();
+            btn_Notas_añadir_linea = new Button();
+            txt_in_info = new TextBox();
+            ud_in_cantidad = new DomainUpDown();
+            cmb_in_producto = new ComboBox();
+            btn_Notas_nueva = new Button();
             dtg_Nota_Credito = new DataGridView();
             dtg_Nota_Credito_lineas = new DataGridView();
-            rdb_in_modificar_nota = new RadioButton();
             dtg_Facturas_de_ventas = new DataGridView();
-            rdb_in_nueva_nota = new RadioButton();
             splistarNotasCreditoClientesBindingSource = new BindingSource(components);
+            btn_Notas_guardar = new Button();
             grp_contenedor_cliente.SuspendLayout();
             grp_contenedor_direccion.SuspendLayout();
             grp_contenedor_contacto.SuspendLayout();
@@ -463,7 +466,7 @@ namespace WinFormsApp1
             grp_contenedor_direccion.ForeColor = SystemColors.HighlightText;
             grp_contenedor_direccion.Location = new Point(12, 274);
             grp_contenedor_direccion.Name = "grp_contenedor_direccion";
-            grp_contenedor_direccion.Size = new Size(428, 234);
+            grp_contenedor_direccion.Size = new Size(428, 261);
             grp_contenedor_direccion.TabIndex = 48;
             grp_contenedor_direccion.TabStop = false;
             grp_contenedor_direccion.Text = "Direccion";
@@ -553,7 +556,7 @@ namespace WinFormsApp1
             grp_contenedor_contacto.ForeColor = SystemColors.HighlightText;
             grp_contenedor_contacto.Location = new Point(446, 274);
             grp_contenedor_contacto.Name = "grp_contenedor_contacto";
-            grp_contenedor_contacto.Size = new Size(336, 234);
+            grp_contenedor_contacto.Size = new Size(336, 261);
             grp_contenedor_contacto.TabIndex = 49;
             grp_contenedor_contacto.TabStop = false;
             grp_contenedor_contacto.Text = "Contacto de cliente";
@@ -755,7 +758,7 @@ namespace WinFormsApp1
             // button1
             // 
             button1.ForeColor = SystemColors.ControlText;
-            button1.Location = new Point(12, 511);
+            button1.Location = new Point(12, 541);
             button1.Name = "button1";
             button1.Size = new Size(616, 48);
             button1.TabIndex = 54;
@@ -765,7 +768,7 @@ namespace WinFormsApp1
             // button2
             // 
             button2.ForeColor = SystemColors.ControlText;
-            button2.Location = new Point(629, 511);
+            button2.Location = new Point(629, 541);
             button2.Name = "button2";
             button2.Size = new Size(620, 48);
             button2.TabIndex = 55;
@@ -786,7 +789,7 @@ namespace WinFormsApp1
             grp_contenedor_nota_de_credito.ForeColor = SystemColors.ControlText;
             grp_contenedor_nota_de_credito.Location = new Point(788, 12);
             grp_contenedor_nota_de_credito.Name = "grp_contenedor_nota_de_credito";
-            grp_contenedor_nota_de_credito.Size = new Size(461, 496);
+            grp_contenedor_nota_de_credito.Size = new Size(461, 523);
             grp_contenedor_nota_de_credito.TabIndex = 56;
             grp_contenedor_nota_de_credito.TabStop = false;
             grp_contenedor_nota_de_credito.Text = "Notas de Credito a Clientes";
@@ -795,45 +798,85 @@ namespace WinFormsApp1
             // panel1
             // 
             panel1.AutoScroll = true;
-            panel1.Controls.Add(comboBox1);
-            panel1.Controls.Add(button4);
-            panel1.Controls.Add(btn_nota_crear);
+            panel1.Controls.Add(btn_Notas_guardar);
+            panel1.Controls.Add(btn_Notas_eliminar);
+            panel1.Controls.Add(btn_Notas_eliminar_linea);
+            panel1.Controls.Add(btn_Notas_añadir_linea);
+            panel1.Controls.Add(txt_in_info);
+            panel1.Controls.Add(ud_in_cantidad);
+            panel1.Controls.Add(cmb_in_producto);
+            panel1.Controls.Add(btn_Notas_nueva);
             panel1.Controls.Add(dtg_Nota_Credito);
             panel1.Controls.Add(dtg_Nota_Credito_lineas);
-            panel1.Controls.Add(rdb_in_modificar_nota);
             panel1.Controls.Add(dtg_Facturas_de_ventas);
-            panel1.Controls.Add(rdb_in_nueva_nota);
             panel1.Dock = DockStyle.Fill;
             panel1.Location = new Point(3, 19);
             panel1.Name = "panel1";
-            panel1.Size = new Size(455, 474);
+            panel1.Size = new Size(455, 501);
             panel1.TabIndex = 57;
             // 
-            // comboBox1
+            // btn_Notas_eliminar
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(20, 278);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(121, 23);
-            comboBox1.TabIndex = 66;
+            btn_Notas_eliminar.Location = new Point(300, 101);
+            btn_Notas_eliminar.Name = "btn_Notas_eliminar";
+            btn_Notas_eliminar.Size = new Size(132, 41);
+            btn_Notas_eliminar.TabIndex = 71;
+            btn_Notas_eliminar.Text = "Eliminar nota de credito seleccionadoa";
+            btn_Notas_eliminar.UseVisualStyleBackColor = true;
+            btn_Notas_eliminar.Click += button6_Click;
             // 
-            // button4
+            // btn_Notas_eliminar_linea
             // 
-            button4.Location = new Point(284, 406);
-            button4.Name = "button4";
-            button4.Size = new Size(139, 23);
-            button4.TabIndex = 65;
-            button4.Text = "Nueva nota de credito";
-            button4.UseVisualStyleBackColor = true;
+            btn_Notas_eliminar_linea.Location = new Point(5, 421);
+            btn_Notas_eliminar_linea.Name = "btn_Notas_eliminar_linea";
+            btn_Notas_eliminar_linea.Size = new Size(163, 23);
+            btn_Notas_eliminar_linea.TabIndex = 70;
+            btn_Notas_eliminar_linea.Text = "eliminar linea seleccionada";
+            btn_Notas_eliminar_linea.UseVisualStyleBackColor = true;
             // 
-            // btn_nota_crear
+            // btn_Notas_añadir_linea
             // 
-            btn_nota_crear.Location = new Point(14, 365);
-            btn_nota_crear.Name = "btn_nota_crear";
-            btn_nota_crear.Size = new Size(432, 23);
-            btn_nota_crear.TabIndex = 64;
-            btn_nota_crear.Text = "Crear NOTA DE CREDITO sobre factura seleccionada";
-            btn_nota_crear.UseVisualStyleBackColor = true;
+            btn_Notas_añadir_linea.Location = new Point(316, 389);
+            btn_Notas_añadir_linea.Name = "btn_Notas_añadir_linea";
+            btn_Notas_añadir_linea.Size = new Size(116, 25);
+            btn_Notas_añadir_linea.TabIndex = 69;
+            btn_Notas_añadir_linea.Text = "agregar linea";
+            btn_Notas_añadir_linea.UseVisualStyleBackColor = true;
+            // 
+            // txt_in_info
+            // 
+            txt_in_info.Location = new Point(210, 391);
+            txt_in_info.Name = "txt_in_info";
+            txt_in_info.Size = new Size(100, 23);
+            txt_in_info.TabIndex = 68;
+            // 
+            // ud_in_cantidad
+            // 
+            ud_in_cantidad.Location = new Point(124, 391);
+            ud_in_cantidad.Name = "ud_in_cantidad";
+            ud_in_cantidad.Size = new Size(80, 23);
+            ud_in_cantidad.TabIndex = 67;
+            ud_in_cantidad.Text = "cantidad";
+            ud_in_cantidad.SelectedItemChanged += domainUpDown1_SelectedItemChanged;
+            // 
+            // cmb_in_producto
+            // 
+            cmb_in_producto.FormattingEnabled = true;
+            cmb_in_producto.Location = new Point(3, 391);
+            cmb_in_producto.Name = "cmb_in_producto";
+            cmb_in_producto.Size = new Size(115, 23);
+            cmb_in_producto.TabIndex = 66;
+            cmb_in_producto.SelectedIndexChanged += cmb_in_producto_SelectedIndexChanged;
+            // 
+            // btn_Notas_nueva
+            // 
+            btn_Notas_nueva.Location = new Point(5, 101);
+            btn_Notas_nueva.Name = "btn_Notas_nueva";
+            btn_Notas_nueva.Size = new Size(163, 41);
+            btn_Notas_nueva.TabIndex = 65;
+            btn_Notas_nueva.Text = "Nueva nota de credito\r\nSobre factura seleccionada";
+            btn_Notas_nueva.UseVisualStyleBackColor = true;
+            btn_Notas_nueva.Click += btn_Notas_nueva_Click;
             // 
             // dtg_Nota_Credito
             // 
@@ -842,13 +885,13 @@ namespace WinFormsApp1
             dtg_Nota_Credito.AllowUserToResizeRows = false;
             dtg_Nota_Credito.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dtg_Nota_Credito.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dtg_Nota_Credito.Location = new Point(3, 439);
+            dtg_Nota_Credito.Location = new Point(3, 270);
             dtg_Nota_Credito.MultiSelect = false;
             dtg_Nota_Credito.Name = "dtg_Nota_Credito";
             dtg_Nota_Credito.ReadOnly = true;
             dtg_Nota_Credito.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dtg_Nota_Credito.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dtg_Nota_Credito.Size = new Size(432, 116);
+            dtg_Nota_Credito.Size = new Size(429, 116);
             dtg_Nota_Credito.TabIndex = 63;
             dtg_Nota_Credito.CellContentClick += dtg_Nota_Credito_CellContentClick;
             // 
@@ -869,18 +912,6 @@ namespace WinFormsApp1
             dtg_Nota_Credito_lineas.TabIndex = 62;
             dtg_Nota_Credito_lineas.CellContentClick += dataGridView1_CellContentClick_1;
             // 
-            // rdb_in_modificar_nota
-            // 
-            rdb_in_modificar_nota.AutoSize = true;
-            rdb_in_modificar_nota.Checked = true;
-            rdb_in_modificar_nota.Location = new Point(164, 11);
-            rdb_in_modificar_nota.Name = "rdb_in_modificar_nota";
-            rdb_in_modificar_nota.Size = new Size(125, 19);
-            rdb_in_modificar_nota.TabIndex = 61;
-            rdb_in_modificar_nota.TabStop = true;
-            rdb_in_modificar_nota.Text = "Modificar existente";
-            rdb_in_modificar_nota.UseVisualStyleBackColor = true;
-            // 
             // dtg_Facturas_de_ventas
             // 
             dtg_Facturas_de_ventas.AllowUserToAddRows = false;
@@ -888,7 +919,7 @@ namespace WinFormsApp1
             dtg_Facturas_de_ventas.AllowUserToResizeRows = false;
             dtg_Facturas_de_ventas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dtg_Facturas_de_ventas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dtg_Facturas_de_ventas.Location = new Point(3, 41);
+            dtg_Facturas_de_ventas.Location = new Point(3, 0);
             dtg_Facturas_de_ventas.Name = "dtg_Facturas_de_ventas";
             dtg_Facturas_de_ventas.ReadOnly = true;
             dtg_Facturas_de_ventas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -896,21 +927,18 @@ namespace WinFormsApp1
             dtg_Facturas_de_ventas.TabIndex = 0;
             dtg_Facturas_de_ventas.CellContentClick += dataGridView1_CellContentClick;
             // 
-            // rdb_in_nueva_nota
-            // 
-            rdb_in_nueva_nota.AutoSize = true;
-            rdb_in_nueva_nota.Location = new Point(25, 11);
-            rdb_in_nueva_nota.Name = "rdb_in_nueva_nota";
-            rdb_in_nueva_nota.Size = new Size(120, 19);
-            rdb_in_nueva_nota.TabIndex = 60;
-            rdb_in_nueva_nota.TabStop = true;
-            rdb_in_nueva_nota.Text = "Cargar uno nuevo";
-            rdb_in_nueva_nota.UseVisualStyleBackColor = true;
-            rdb_in_nueva_nota.CheckedChanged += rdb_in_nueva_nota_CheckedChanged;
-            // 
             // splistarNotasCreditoClientesBindingSource
             // 
             splistarNotasCreditoClientesBindingSource.DataSource = typeof(logica.sp.sp_listar_Notas_Credito_Clientes);
+            // 
+            // btn_Notas_guardar
+            // 
+            btn_Notas_guardar.Location = new Point(3, 450);
+            btn_Notas_guardar.Name = "btn_Notas_guardar";
+            btn_Notas_guardar.Size = new Size(429, 48);
+            btn_Notas_guardar.TabIndex = 72;
+            btn_Notas_guardar.Text = "GUARDAR LA NUEVA NOTA DE CREDITO";
+            btn_Notas_guardar.UseVisualStyleBackColor = true;
             // 
             // Form1
             // 
@@ -918,7 +946,7 @@ namespace WinFormsApp1
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             BackColor = Color.FromArgb(29, 29, 31);
-            ClientSize = new Size(1261, 561);
+            ClientSize = new Size(1261, 601);
             ControlBox = false;
             Controls.Add(grp_contenedor_nota_de_credito);
             Controls.Add(button2);
@@ -1016,14 +1044,17 @@ namespace WinFormsApp1
         private GroupBox grp_contenedor_nota_de_credito;
         private DataGridView dtg_Facturas_de_ventas;
         private CheckBox chc_in_seccion_nota_de_credito;
-        private RadioButton rdb_in_modificar_nota;
-        private RadioButton rdb_in_nueva_nota;
         private DataGridView dtg_Nota_Credito_lineas;
         private Panel panel1;
         private BindingSource splistarNotasCreditoClientesBindingSource;
         private DataGridView dtg_Nota_Credito;
-        private Button btn_nota_crear;
-        private Button button4;
-        private ComboBox comboBox1;
+        private Button btn_Notas_nueva;
+        private ComboBox cmb_in_producto;
+        private DomainUpDown ud_in_cantidad;
+        private Button btn_Notas_eliminar_linea;
+        private Button btn_Notas_añadir_linea;
+        private TextBox txt_in_info;
+        private Button btn_Notas_eliminar;
+        private Button btn_Notas_guardar;
     }
 }
