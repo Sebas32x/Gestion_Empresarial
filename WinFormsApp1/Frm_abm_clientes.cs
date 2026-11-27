@@ -1209,13 +1209,13 @@ namespace WinFormsApp1
                     else
                     {
                     }
-                    throw new Exception("No se encontro el producto seleccionado en la lista de productos de la factura");
                 }
             }
             catch (Exception e)
             {
                 throw e;
             }
+            throw new Exception("No se encontro el producto seleccionado en la lista de productos de la factura");
         }
         private void btn_Notas_nueva_Click(object sender, EventArgs e)
         {
