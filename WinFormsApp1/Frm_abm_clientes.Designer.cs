@@ -94,6 +94,7 @@ namespace WinFormsApp1
             timer_proceso_nuevo_cliente = new System.Windows.Forms.Timer(components);
             grp_contenedor_nota_de_credito = new GroupBox();
             panel1 = new Panel();
+            comboBox1 = new ComboBox();
             button4 = new Button();
             btn_nota_crear = new Button();
             dtg_Nota_Credito = new DataGridView();
@@ -102,7 +103,6 @@ namespace WinFormsApp1
             dtg_Facturas_de_ventas = new DataGridView();
             rdb_in_nueva_nota = new RadioButton();
             splistarNotasCreditoClientesBindingSource = new BindingSource(components);
-            comboBox1 = new ComboBox();
             grp_contenedor_cliente.SuspendLayout();
             grp_contenedor_direccion.SuspendLayout();
             grp_contenedor_contacto.SuspendLayout();
@@ -809,6 +809,14 @@ namespace WinFormsApp1
             panel1.Size = new Size(455, 474);
             panel1.TabIndex = 57;
             // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(20, 278);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(121, 23);
+            comboBox1.TabIndex = 66;
+            // 
             // button4
             // 
             button4.Location = new Point(284, 406);
@@ -857,7 +865,7 @@ namespace WinFormsApp1
             dtg_Nota_Credito_lineas.ReadOnly = true;
             dtg_Nota_Credito_lineas.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
             dtg_Nota_Credito_lineas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dtg_Nota_Credito_lineas.Size = new Size(432, 114);
+            dtg_Nota_Credito_lineas.Size = new Size(429, 114);
             dtg_Nota_Credito_lineas.TabIndex = 62;
             dtg_Nota_Credito_lineas.CellContentClick += dataGridView1_CellContentClick_1;
             // 
@@ -884,7 +892,7 @@ namespace WinFormsApp1
             dtg_Facturas_de_ventas.Name = "dtg_Facturas_de_ventas";
             dtg_Facturas_de_ventas.ReadOnly = true;
             dtg_Facturas_de_ventas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dtg_Facturas_de_ventas.Size = new Size(432, 98);
+            dtg_Facturas_de_ventas.Size = new Size(429, 98);
             dtg_Facturas_de_ventas.TabIndex = 0;
             dtg_Facturas_de_ventas.CellContentClick += dataGridView1_CellContentClick;
             // 
@@ -903,14 +911,6 @@ namespace WinFormsApp1
             // splistarNotasCreditoClientesBindingSource
             // 
             splistarNotasCreditoClientesBindingSource.DataSource = typeof(logica.sp.sp_listar_Notas_Credito_Clientes);
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(20, 278);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(121, 23);
-            comboBox1.TabIndex = 66;
             // 
             // Form1
             // 

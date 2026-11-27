@@ -989,12 +989,14 @@ namespace WinFormsApp1
                 detalle.ConstruirDesdeDataRow(fila);
                 lineas_de_detalles.Add(detalle);
             }
+            productos_en_factura = lineas_de_detalles;
+            lineas_para_notas_credito = lineas_de_detalles;
 
-            foreach (Detalle_Notas_Credito_Clientes linea in lineas_de_detalles)
-            {
-                // Aquí puedes acceder a las propiedades de cada línea de detalle
-            }
+            //foreach (Detalle_Notas_Credito_Clientes linea in lineas_de_detalles)
+            //{
+            //    // Aquí puedes acceder a las propiedades de cada línea de detalle
 
+            //}
 
         }
 
