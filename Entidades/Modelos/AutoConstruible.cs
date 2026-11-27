@@ -13,7 +13,15 @@ namespace Entidades.Modelos
             {
                 // Aquí puedes implementar la lógica para asignar valores a las propiedades desde un DataRow
                 // Por ejemplo, podrías usar propiedad.SetValue(this, valor) para asignar un valor a la propiedad
-                propiedad.SetValue(this, VigilarNull(entrada[propiedad.Name]));
+
+                try
+                {
+                    propiedad.SetValue(this, VigilarNull(entrada[propiedad.Name]));
+                }
+                catch (Exception x)
+                {
+                    Console.WriteLine(x.Message);         
+                }
             }
         }
     }

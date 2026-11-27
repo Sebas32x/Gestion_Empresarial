@@ -24,11 +24,11 @@ namespace WinFormsApp1
         private DataTable lista_notas_credito_detalles = new();
         private DataTable lista_facturas = new();
 
-        private List<Detalle_Notas_Credito_Clientes> lineas_para_notas_credito;
-        private List<Detalle_Notas_Credito_Clientes> productos_en_factura;
+        public List<Detalle_Notas_Credito_Clientes> lineas_para_notas_credito;
+        public List<Detalle_Notas_Credito_Clientes> productos_en_factura;
 
-        private Notas_Credito_Clientes construccion_nota_de_credito = new();
-        private Detalle_Notas_Credito_Clientes construccion_detalle_nota = new();
+        public Notas_Credito_Clientes construccion_nota_de_credito = new();
+        public Detalle_Notas_Credito_Clientes construccion_detalle_nota = new();
 
 
         #endregion
@@ -1003,7 +1003,7 @@ namespace WinFormsApp1
                     lineas_de_detalles.Add(detalle);
                 }
                 productos_en_factura = lineas_de_detalles;
-                lineas_para_notas_credito = lineas_de_detalles;
+                lineas_para_notas_credito = new();
 
                 //foreach (Detalle_Notas_Credito_Clientes linea in lineas_de_detalles)
                 //{
@@ -1011,10 +1011,10 @@ namespace WinFormsApp1
 
                 //}
             }
-            catch (Exception)
+            catch (Exception x)
             {
 
-                MessageBox.Show("Algo salio mal al tratar de recupoerar la lista de productos facturados en esta factura");
+                MessageBox.Show("Algo salio mal al tratar de recupoerar la lista de productos facturados en esta factura" + x.Message);
             }
 
         }
@@ -1162,7 +1162,7 @@ namespace WinFormsApp1
         {
 
         }
-        
+
         private void prepararLineasNotasDeCredito()
         {
             try
@@ -1170,7 +1170,7 @@ namespace WinFormsApp1
                 int id_factura_seleccionada = construccion_nota_de_credito.ID_Factura;
                 obtenerProductosDeFacturas(id_factura_seleccionada);
                 cmb_in_producto.DataSource = productos_en_factura;
-                cmb_in_producto.DisplayMember = "Nombre_Producto";
+                cmb_in_producto.DisplayMember = "ID_Producto";
                 cmb_in_producto.ValueMember = "ID_Producto";
             }
             catch (Exception x)
@@ -1179,6 +1179,44 @@ namespace WinFormsApp1
             }
         }
 
+        private void guardarEntidadDetalleNotaCreditoDesdeFormulario()
+        {
+            try
+            {
+                foreach (Detalle_Notas_Credito_Clientes producto_og in productos_en_factura)
+                {
+
+                    if (producto_og.ID_Producto == (int)cmb_in_producto.SelectedValue)
+                    {
+                        //linea.Cantidad = DecimalONull((int)ud_in_cantidad.SelectedItem) ?? 0;
+
+                        //dtg_Nota_Credito_lineas.Rows.Add(producto_og.ID_Producto, producto_og.Cantidad, producto_og.Unidad, producto_og.Info, producto_og.Precio_unitario, producto_og.Subtotal);
+                        //producto_og.Info = TextoONull(txt_in_info.Text);
+                        Detalle_Notas_Credito_Clientes delta = new();
+                        delta = producto_og;
+                        if (ud_in_cantidad.Value <= producto_og.Cantidad)
+                        {
+                            delta.Cantidad = ud_in_cantidad.Value;
+                            delta.Info = TextoONull(txt_in_info.Text);
+                            break;
+                        }
+                        else
+                        {
+                            throw new Exception("La cantidad ingresada es mayor a la cantidad facturada del producto seleccionado");
+                        }
+                        lineas_para_notas_credito.Add(delta);
+                    }
+                    else
+                    {
+                    }
+                    throw new Exception("No se encontro el producto seleccionado en la lista de productos de la factura");
+                }
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+        }
         private void btn_Notas_nueva_Click(object sender, EventArgs e)
         {
 
@@ -1189,7 +1227,7 @@ namespace WinFormsApp1
                 construccion_nota_de_credito.ID_Cliente = (int)ObtenerIdClienteSeleccionado();
                 construccion_nota_de_credito.Activo = true;
                 construccion_nota_de_credito.Fecha = DateTime.Now;
-                
+
                 dtg_Nota_Credito.DataSource = lista_notas_credito;
 
                 grp_contenedor_lineas_nc.Enabled = true;
@@ -1212,6 +1250,15 @@ namespace WinFormsApp1
         private void groupBox1_Enter_2(object sender, EventArgs e)
         {
 
+        }
+
+        private void btn_Notas_añadir_linea_Click(object sender, EventArgs e)
+        {
+            guardarEntidadDetalleNotaCreditoDesdeFormulario();
+            if (lineas_para_notas_credito.Count > 0)
+            {
+                dtg_Nota_Credito_lineas.DataSource = lineas_para_notas_credito;
+            }
         }
     }
 }
