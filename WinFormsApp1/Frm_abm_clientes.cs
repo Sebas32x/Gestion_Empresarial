@@ -19,9 +19,18 @@ namespace WinFormsApp1
         private DataTable lista_clientes = new();
         private DataTable lista_direcciones = new();
         private DataTable lista_contactos = new();
+
         private DataTable lista_notas_credito = new();
         private DataTable lista_notas_credito_detalles = new();
         private DataTable lista_facturas = new();
+
+        private List<Detalle_Notas_Credito_Clientes> lineas_para_notas_credito;
+        private List<Detalle_Notas_Credito_Clientes> productos_en_factura;
+
+        private Notas_Credito_Clientes construccion_nota_de_credito = new();
+        private Detalle_Notas_Credito_Clientes construccion_detalle_nota = new();
+
+
         #endregion
 
         #region Constructor y carga inicial
@@ -874,6 +883,8 @@ namespace WinFormsApp1
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
                 }
+
+
                 MessageBox.Show(
                 "La operacion se realizo correctamente",
                 "Operación exitosa",
@@ -975,9 +986,6 @@ namespace WinFormsApp1
 
         #region Metodos en general
 
-        List<Detalle_Notas_Credito_Clientes> lineas_para_notas_credito;
-        List<Detalle_Notas_Credito_Clientes> productos_en_factura;
-
         private void obtenerProductosDeFacturas(int id_factura_seleccionada)
         {
             try
@@ -1029,25 +1037,48 @@ namespace WinFormsApp1
                 }
                 throw new Exception("Ese producto no estaba incluido en la factura original");
             }
-            catch (Exception e)
+            catch (Exception)
             {
 
-                throw e;
+                throw;
             }
         }
-        //private void ObtenerIdFacturaSeleccionada()
-        //{
-        //    dtg_Facturas_de_ventas[ID]
-        //}
+        private int ObtenerIdFacturaSeleccionada()
+        {
+
+            try
+            {
+                if (dtg_Facturas_de_ventas.SelectedRows.Count > 0)
+                {
+                    if (dtg_Facturas_de_ventas.SelectedRows.Count == 1)
+                    {
+                        int id_factura_seleccionado = (int)dtg_Facturas_de_ventas["ID_Factura", dtg_Facturas_de_ventas.SelectedRows[0].Index].Value;
+                        return id_factura_seleccionado;
+                    }
+                    else
+                    {
+                        throw new Exception("Debe seleccionar solo una factura");
+                    }
+                }
+                else
+                {
+                    throw new Exception("Debe seleccionar una factura para crear una nota de credito con ella");
+                }
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
         private void cargarLosDataGridView()
         {
+            lista_facturas.Clear();
             lista_notas_credito.Clear();
             lista_notas_credito_detalles.Clear();
-            lista_facturas.Clear();
 
             cargarDataGridViewFacturas();
             cargarDataGridViewNotasDeCredito();
-            cargarDataGridViewNotasDeCreditoDetalles();
         }
 
         private void cargarDataGridViewFacturas()
@@ -1086,7 +1117,7 @@ namespace WinFormsApp1
         private void cargarDataGridViewNotasDeCreditoDetalles()
         {
             //Solo ejecutar tras la cargar el dtgv de notas de credito (entidad fuerte)
-            if (dtg_Nota_Credito.SelectedRows.Count > 0)
+            if (dtg_Nota_Credito.Rows.Count > 0)
             {
                 int id_seleccionado = (int)dtg_Nota_Credito["ID_Nota_Credito_Clientes", dtg_Nota_Credito.SelectedRows[0].Index].Value;
 
@@ -1094,9 +1125,14 @@ namespace WinFormsApp1
                 lista_notas_credito_detalles = new logica.operaciones.operaciones_Detalle_Notas_Credito_Clientes().Listar();
                 if (lista_notas_credito_detalles.Rows.Count > 0)
                 {
-                    dtg_Nota_Credito_lineas.DataSource = lista_notas_credito;
+                    //MessageBox.Show("Dtg nc lineas CARGADO");
+                    dtg_Nota_Credito_lineas.DataSource = lista_notas_credito_detalles;
                 }
-                else lista_notas_credito_detalles = new();
+                else
+                {
+                    lista_notas_credito_detalles = new();
+                    dtg_Nota_Credito_lineas.Rows.Clear();
+                }
             }
             else
             {
@@ -1126,10 +1162,56 @@ namespace WinFormsApp1
         {
 
         }
+        
+        private void prepararLineasNotasDeCredito()
+        {
+            try
+            {
+                int id_factura_seleccionada = construccion_nota_de_credito.ID_Factura;
+                obtenerProductosDeFacturas(id_factura_seleccionada);
+                cmb_in_producto.DataSource = productos_en_factura;
+                cmb_in_producto.DisplayMember = "Nombre_Producto";
+                cmb_in_producto.ValueMember = "ID_Producto";
+            }
+            catch (Exception x)
+            {
+                MessageBox.Show(x.Message);
+            }
+        }
 
         private void btn_Notas_nueva_Click(object sender, EventArgs e)
         {
-            
+
+            try
+            {
+                int id_factura_seleccionada = ObtenerIdFacturaSeleccionada();
+                construccion_nota_de_credito.ID_Factura = id_factura_seleccionada;
+                construccion_nota_de_credito.ID_Cliente = (int)ObtenerIdClienteSeleccionado();
+                construccion_nota_de_credito.Activo = true;
+                construccion_nota_de_credito.Fecha = DateTime.Now;
+                
+                dtg_Nota_Credito.DataSource = lista_notas_credito;
+
+                grp_contenedor_lineas_nc.Enabled = true;
+                btn_Notas_eliminar.Enabled = false;
+
+
+                prepararLineasNotasDeCredito();
+
+            }
+            catch (Exception x)
+            {
+
+                MessageBox.Show(x.Message);
+            }
+
+
+
+        }
+
+        private void groupBox1_Enter_2(object sender, EventArgs e)
+        {
+
         }
     }
 }
