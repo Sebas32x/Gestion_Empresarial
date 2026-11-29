@@ -24,8 +24,8 @@ namespace WinFormsApp1
         private DataTable lista_notas_credito_detalles = new();
         private DataTable lista_facturas = new();
 
-        public List<Detalle_Notas_Credito_Clientes> lineas_para_notas_credito;
-        public List<Detalle_Notas_Credito_Clientes> productos_en_factura;
+        public List<Detalle_Notas_Credito_Clientes> lineas_para_notas_credito = new();
+        public List<Detalle_Notas_Credito_Clientes> productos_en_factura = new();
 
         public Notas_Credito_Clientes construccion_nota_de_credito = new();
         public Detalle_Notas_Credito_Clientes construccion_detalle_nota = new();
@@ -1169,8 +1169,8 @@ namespace WinFormsApp1
             {
                 int id_factura_seleccionada = construccion_nota_de_credito.ID_Factura;
                 obtenerProductosDeFacturas(id_factura_seleccionada);
-                cmb_in_producto.DataSource = productos_en_factura;
-                cmb_in_producto.DisplayMember = "ID_Producto";
+                cmb_in_producto.DataSource = new operaciones_Factura().ObtenerProductosFacturados(id_factura_seleccionada);
+                cmb_in_producto.DisplayMember = "Nombre";
                 cmb_in_producto.ValueMember = "ID_Producto";
             }
             catch (Exception x)
@@ -1198,22 +1198,24 @@ namespace WinFormsApp1
                         {
                             delta.Cantidad = ud_in_cantidad.Value;
                             delta.Info = TextoONull(txt_in_info.Text);
-                            break;
+                            lineas_para_notas_credito.Add(delta);
+                            return;
+                            
                         }
                         else
                         {
                             throw new Exception("La cantidad ingresada es mayor a la cantidad facturada del producto seleccionado");
                         }
-                        lineas_para_notas_credito.Add(delta);
                     }
                     else
                     {
                     }
                 }
             }
-            catch (Exception e)
+            catch (Exception EX)
             {
-                throw e;
+                Console.WriteLine(EX.Message);
+                throw;
             }
             throw new Exception("No se encontro el producto seleccionado en la lista de productos de la factura");
         }
@@ -1254,10 +1256,19 @@ namespace WinFormsApp1
 
         private void btn_Notas_añadir_linea_Click(object sender, EventArgs e)
         {
-            guardarEntidadDetalleNotaCreditoDesdeFormulario();
-            if (lineas_para_notas_credito.Count > 0)
+            try
             {
-                dtg_Nota_Credito_lineas.DataSource = lineas_para_notas_credito;
+                guardarEntidadDetalleNotaCreditoDesdeFormulario();
+                if (lineas_para_notas_credito.Count > 0)
+                {
+                    dtg_Nota_Credito_lineas.DataSource = lineas_para_notas_credito;
+                }
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(ex.Message, "Error durante la operacion");
+                
             }
         }
     }
