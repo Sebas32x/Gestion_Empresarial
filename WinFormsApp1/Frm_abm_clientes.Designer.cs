@@ -29,12 +29,12 @@ namespace WinFormsApp1
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             txt_in_direccion_pais = new TextBox();
             txt_in_direcion_calle = new TextBox();
             txt_in_direccion_altura = new TextBox();
@@ -100,6 +100,7 @@ namespace WinFormsApp1
             grp_contenedor_nota_de_credito = new GroupBox();
             label17 = new Label();
             panel1 = new Panel();
+            label21 = new Label();
             button3 = new Button();
             dtg_Facturas_de_ventas = new DataGridView();
             dtg_Nota_Credito = new DataGridView();
@@ -117,7 +118,6 @@ namespace WinFormsApp1
             txt_in_info = new TextBox();
             splistarNotasCreditoClientesBindingSource = new BindingSource(components);
             timer1 = new System.Windows.Forms.Timer(components);
-            label21 = new Label();
             grp_contenedor_cliente.SuspendLayout();
             grp_contenedor_direccion.SuspendLayout();
             grp_contenedor_contacto.SuspendLayout();
@@ -211,60 +211,60 @@ namespace WinFormsApp1
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label3.Font = new Font("Microsoft Sans Serif", 8.5F);
             label3.Location = new Point(12, 107);
             label3.Name = "label3";
-            label3.Size = new Size(39, 14);
+            label3.Size = new Size(38, 15);
             label3.TabIndex = 12;
             label3.Text = " Calle";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label4.Font = new Font("Microsoft Sans Serif", 8.5F);
             label4.Location = new Point(137, 107);
             label4.Name = "label4";
-            label4.Size = new Size(42, 14);
+            label4.Size = new Size(38, 15);
             label4.TabIndex = 13;
             label4.Text = "Altura";
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label5.Font = new Font("Microsoft Sans Serif", 8.5F);
             label5.Location = new Point(262, 107);
             label5.Name = "label5";
-            label5.Size = new Size(64, 14);
+            label5.Size = new Size(61, 15);
             label5.TabIndex = 14;
             label5.Text = "Localidad";
             // 
             // label8
             // 
             label8.AutoSize = true;
-            label8.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label8.Font = new Font("Microsoft Sans Serif", 8.5F);
             label8.Location = new Point(12, 161);
             label8.Name = "label8";
-            label8.Size = new Size(61, 14);
+            label8.Size = new Size(57, 15);
             label8.TabIndex = 17;
             label8.Text = "Provincia";
             // 
             // label9
             // 
             label9.AutoSize = true;
-            label9.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label9.Font = new Font("Microsoft Sans Serif", 8.5F);
             label9.Location = new Point(137, 161);
             label9.Name = "label9";
-            label9.Size = new Size(32, 14);
+            label9.Size = new Size(31, 15);
             label9.TabIndex = 18;
             label9.Text = "Pais";
             // 
             // label10
             // 
             label10.AutoSize = true;
-            label10.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label10.Font = new Font("Microsoft Sans Serif", 8.5F);
             label10.Location = new Point(265, 161);
             label10.Name = "label10";
-            label10.Size = new Size(88, 14);
+            label10.Size = new Size(82, 15);
             label10.TabIndex = 19;
             label10.Text = "Codigo postal";
             // 
@@ -325,40 +325,40 @@ namespace WinFormsApp1
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label1.Font = new Font("Microsoft Sans Serif", 8.5F);
             label1.Location = new Point(30, 108);
             label1.Name = "label1";
-            label1.Size = new Size(54, 14);
+            label1.Size = new Size(52, 15);
             label1.TabIndex = 27;
             label1.Text = "Nombre";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label2.Font = new Font("Microsoft Sans Serif", 8.5F);
             label2.Location = new Point(153, 108);
             label2.Name = "label2";
-            label2.Size = new Size(57, 14);
+            label2.Size = new Size(55, 15);
             label2.TabIndex = 28;
             label2.Text = "Telefono";
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label6.Font = new Font("Microsoft Sans Serif", 8.5F);
             label6.Location = new Point(33, 162);
             label6.Name = "label6";
-            label6.Size = new Size(45, 14);
+            label6.Size = new Size(42, 15);
             label6.TabIndex = 29;
             label6.Text = "Sector";
             // 
             // label7
             // 
             label7.AutoSize = true;
-            label7.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label7.Font = new Font("Microsoft Sans Serif", 8.5F);
             label7.Location = new Point(164, 162);
             label7.Name = "label7";
-            label7.Size = new Size(39, 14);
+            label7.Size = new Size(39, 15);
             label7.TabIndex = 30;
             label7.Text = "Email";
             // 
@@ -410,50 +410,50 @@ namespace WinFormsApp1
             // label11
             // 
             label11.AutoSize = true;
-            label11.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label11.Font = new Font("Microsoft Sans Serif", 8.5F);
             label11.Location = new Point(10, 43);
             label11.Name = "label11";
-            label11.Size = new Size(54, 14);
+            label11.Size = new Size(52, 15);
             label11.TabIndex = 37;
             label11.Text = "Nombre";
             // 
             // label12
             // 
             label12.AutoSize = true;
-            label12.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label12.Font = new Font("Microsoft Sans Serif", 8.5F);
             label12.Location = new Point(125, 43);
             label12.Name = "label12";
-            label12.Size = new Size(81, 14);
+            label12.Size = new Size(80, 15);
             label12.TabIndex = 38;
             label12.Text = "Razon Social";
             // 
             // label13
             // 
             label13.AutoSize = true;
-            label13.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label13.Font = new Font("Microsoft Sans Serif", 8.5F);
             label13.Location = new Point(240, 43);
             label13.Name = "label13";
-            label13.Size = new Size(62, 14);
+            label13.Size = new Size(58, 15);
             label13.TabIndex = 39;
             label13.Text = "DNI/CUIT";
             // 
             // label14
             // 
             label14.AutoSize = true;
-            label14.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label14.Font = new Font("Microsoft Sans Serif", 8.5F);
             label14.Location = new Point(10, 98);
             label14.Name = "label14";
-            label14.Size = new Size(104, 14);
+            label14.Size = new Size(98, 15);
             label14.TabIndex = 40;
             label14.Text = "Limite de credito";
             // 
             // label15
             // 
             label15.AutoSize = true;
-            label15.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label15.Font = new Font("Microsoft Sans Serif", 8.5F);
             label15.Location = new Point(125, 98);
             label15.Name = "label15";
-            label15.Size = new Size(118, 14);
+            label15.Size = new Size(113, 15);
             label15.TabIndex = 41;
             label15.Text = "Descuento General";
             label15.Click += label15_Click;
@@ -461,10 +461,10 @@ namespace WinFormsApp1
             // label16
             // 
             label16.AutoSize = true;
-            label16.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            label16.Font = new Font("Microsoft Sans Serif", 8.5F);
             label16.Location = new Point(11, 158);
             label16.Name = "label16";
-            label16.Size = new Size(125, 14);
+            label16.Size = new Size(113, 15);
             label16.TabIndex = 42;
             label16.Text = "Estado de Actividad";
             // 
@@ -541,7 +541,7 @@ namespace WinFormsApp1
             // 
             rdb_in_modificar_direccion.Appearance = Appearance.Button;
             rdb_in_modificar_direccion.Checked = true;
-            rdb_in_modificar_direccion.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            rdb_in_modificar_direccion.Font = new Font("Microsoft Sans Serif", 8.5F);
             rdb_in_modificar_direccion.ForeColor = SystemColors.ControlText;
             rdb_in_modificar_direccion.Location = new Point(6, 14);
             rdb_in_modificar_direccion.Name = "rdb_in_modificar_direccion";
@@ -582,7 +582,7 @@ namespace WinFormsApp1
             // rdb_in_nueva_direccion
             // 
             rdb_in_nueva_direccion.Appearance = Appearance.Button;
-            rdb_in_nueva_direccion.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            rdb_in_nueva_direccion.Font = new Font("Microsoft Sans Serif", 8.5F);
             rdb_in_nueva_direccion.ForeColor = SystemColors.ControlText;
             rdb_in_nueva_direccion.Location = new Point(204, 14);
             rdb_in_nueva_direccion.Name = "rdb_in_nueva_direccion";
@@ -635,7 +635,7 @@ namespace WinFormsApp1
             // 
             rdb_in_modificar_contacto.Appearance = Appearance.Button;
             rdb_in_modificar_contacto.Checked = true;
-            rdb_in_modificar_contacto.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            rdb_in_modificar_contacto.Font = new Font("Microsoft Sans Serif", 8.5F);
             rdb_in_modificar_contacto.ForeColor = SystemColors.ControlText;
             rdb_in_modificar_contacto.Location = new Point(122, 14);
             rdb_in_modificar_contacto.Name = "rdb_in_modificar_contacto";
@@ -675,7 +675,7 @@ namespace WinFormsApp1
             // rdb_in_nuevo_contacto
             // 
             rdb_in_nuevo_contacto.Appearance = Appearance.Button;
-            rdb_in_nuevo_contacto.Font = new Font("Arial Rounded MT Bold", 8.5F);
+            rdb_in_nuevo_contacto.Font = new Font("Microsoft Sans Serif", 8.5F);
             rdb_in_nuevo_contacto.ForeColor = SystemColors.ControlText;
             rdb_in_nuevo_contacto.Location = new Point(7, 14);
             rdb_in_nuevo_contacto.Name = "rdb_in_nuevo_contacto";
@@ -738,11 +738,11 @@ namespace WinFormsApp1
             // button2
             // 
             button2.BackColor = Color.Black;
-            button2.Font = new Font("Tw Cen MT Condensed", 24F, FontStyle.Bold);
+            button2.Font = new Font("Microsoft Sans Serif", 24F, FontStyle.Bold);
             button2.ForeColor = SystemColors.ControlLight;
-            button2.Location = new Point(6, 544);
+            button2.Location = new Point(6, 537);
             button2.Name = "button2";
-            button2.Size = new Size(237, 48);
+            button2.Size = new Size(237, 53);
             button2.TabIndex = 55;
             button2.Text = "CANCELAR";
             button2.UseVisualStyleBackColor = false;
@@ -751,11 +751,11 @@ namespace WinFormsApp1
             // button1
             // 
             button1.BackColor = Color.Black;
-            button1.Font = new Font("Tw Cen MT Condensed", 24F, FontStyle.Bold);
+            button1.Font = new Font("Microsoft Sans Serif", 24F, FontStyle.Bold);
             button1.ForeColor = SystemColors.ControlLight;
-            button1.Location = new Point(6, 598);
+            button1.Location = new Point(6, 596);
             button1.Name = "button1";
-            button1.Size = new Size(237, 48);
+            button1.Size = new Size(237, 53);
             button1.TabIndex = 54;
             button1.Text = "VOLVER/CERRAR";
             button1.UseVisualStyleBackColor = false;
@@ -771,6 +771,7 @@ namespace WinFormsApp1
             chc_in_seccion_nota_de_credito.TabIndex = 59;
             chc_in_seccion_nota_de_credito.Text = "Notas de \r\nCredito";
             chc_in_seccion_nota_de_credito.UseVisualStyleBackColor = true;
+            chc_in_seccion_nota_de_credito.CheckedChanged += chc_in_seccion_nota_de_credito_CheckedChanged;
             // 
             // rdb_in_modificar_cliente
             // 
@@ -877,6 +878,7 @@ namespace WinFormsApp1
             grp_contenedor_nota_de_credito.BackgroundImageLayout = ImageLayout.None;
             grp_contenedor_nota_de_credito.Controls.Add(label17);
             grp_contenedor_nota_de_credito.Controls.Add(panel1);
+            grp_contenedor_nota_de_credito.Enabled = false;
             grp_contenedor_nota_de_credito.ForeColor = SystemColors.ActiveCaptionText;
             grp_contenedor_nota_de_credito.Location = new Point(8, 264);
             grp_contenedor_nota_de_credito.Name = "grp_contenedor_nota_de_credito";
@@ -914,6 +916,17 @@ namespace WinFormsApp1
             panel1.Size = new Size(1006, 371);
             panel1.TabIndex = 57;
             // 
+            // label21
+            // 
+            label21.AutoSize = true;
+            label21.BackColor = Color.FromArgb(29, 29, 31);
+            label21.ForeColor = SystemColors.ControlLight;
+            label21.Location = new Point(10, 157);
+            label21.Name = "label21";
+            label21.Size = new Size(123, 15);
+            label21.TabIndex = 77;
+            label21.Text = "Lista Notas de Credito";
+            // 
             // button3
             // 
             button3.Location = new Point(137, 132);
@@ -932,21 +945,21 @@ namespace WinFormsApp1
             dtg_Facturas_de_ventas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dtg_Facturas_de_ventas.BackgroundColor = Color.DarkSlateGray;
             dtg_Facturas_de_ventas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = SystemColors.Window;
-            dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle7.ForeColor = SystemColors.ControlLight;
-            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
-            dtg_Facturas_de_ventas.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = SystemColors.Window;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = SystemColors.ControlLight;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
+            dtg_Facturas_de_ventas.DefaultCellStyle = dataGridViewCellStyle1;
             dtg_Facturas_de_ventas.Location = new Point(3, 0);
             dtg_Facturas_de_ventas.Name = "dtg_Facturas_de_ventas";
             dtg_Facturas_de_ventas.ReadOnly = true;
-            dataGridViewCellStyle8.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle8.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
-            dtg_Facturas_de_ventas.RowsDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dtg_Facturas_de_ventas.RowsDefaultCellStyle = dataGridViewCellStyle2;
             dtg_Facturas_de_ventas.ScrollBars = ScrollBars.Vertical;
             dtg_Facturas_de_ventas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dtg_Facturas_de_ventas.Size = new Size(474, 98);
@@ -962,21 +975,21 @@ namespace WinFormsApp1
             dtg_Nota_Credito.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dtg_Nota_Credito.BackgroundColor = Color.DarkSlateGray;
             dtg_Nota_Credito.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle9.BackColor = Color.LemonChiffon;
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle9.ForeColor = SystemColors.ControlLight;
-            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
-            dtg_Nota_Credito.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.LemonChiffon;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlLight;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dtg_Nota_Credito.DefaultCellStyle = dataGridViewCellStyle3;
             dtg_Nota_Credito.Location = new Point(3, 174);
             dtg_Nota_Credito.MultiSelect = false;
             dtg_Nota_Credito.Name = "dtg_Nota_Credito";
             dtg_Nota_Credito.ReadOnly = true;
             dtg_Nota_Credito.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            dataGridViewCellStyle10.ForeColor = SystemColors.ControlText;
-            dtg_Nota_Credito.RowsDefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
+            dtg_Nota_Credito.RowsDefaultCellStyle = dataGridViewCellStyle4;
             dtg_Nota_Credito.ScrollBars = ScrollBars.Vertical;
             dtg_Nota_Credito.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dtg_Nota_Credito.Size = new Size(476, 116);
@@ -990,20 +1003,20 @@ namespace WinFormsApp1
             dtg_factura_detalles.AllowUserToDeleteRows = false;
             dtg_factura_detalles.BackgroundColor = Color.DarkSlateGray;
             dtg_factura_detalles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = SystemColors.InactiveCaption;
-            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle11.ForeColor = SystemColors.ControlLight;
-            dataGridViewCellStyle11.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle11.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.False;
-            dtg_factura_detalles.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = SystemColors.InactiveCaption;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = SystemColors.ControlLight;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
+            dtg_factura_detalles.DefaultCellStyle = dataGridViewCellStyle5;
             dtg_factura_detalles.Enabled = false;
             dtg_factura_detalles.Location = new Point(479, 0);
             dtg_factura_detalles.MultiSelect = false;
             dtg_factura_detalles.Name = "dtg_factura_detalles";
             dtg_factura_detalles.ReadOnly = true;
-            dtg_factura_detalles.RowsDefaultCellStyle = dataGridViewCellStyle10;
+            dtg_factura_detalles.RowsDefaultCellStyle = dataGridViewCellStyle4;
             dtg_factura_detalles.ScrollBars = ScrollBars.Vertical;
             dtg_factura_detalles.Size = new Size(519, 98);
             dtg_factura_detalles.TabIndex = 74;
@@ -1085,20 +1098,20 @@ namespace WinFormsApp1
             dtg_Nota_Credito_lineas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dtg_Nota_Credito_lineas.BackgroundColor = Color.DarkSlateGray;
             dtg_Nota_Credito_lineas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle12.BackColor = SystemColors.Window;
-            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle12.ForeColor = SystemColors.ControlLight;
-            dataGridViewCellStyle12.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle12.WrapMode = DataGridViewTriState.False;
-            dtg_Nota_Credito_lineas.DefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = SystemColors.Window;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = SystemColors.ControlLight;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.False;
+            dtg_Nota_Credito_lineas.DefaultCellStyle = dataGridViewCellStyle6;
             dtg_Nota_Credito_lineas.Location = new Point(2, 17);
             dtg_Nota_Credito_lineas.MultiSelect = false;
             dtg_Nota_Credito_lineas.Name = "dtg_Nota_Credito_lineas";
             dtg_Nota_Credito_lineas.ReadOnly = true;
             dtg_Nota_Credito_lineas.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            dtg_Nota_Credito_lineas.RowsDefaultCellStyle = dataGridViewCellStyle10;
+            dtg_Nota_Credito_lineas.RowsDefaultCellStyle = dataGridViewCellStyle4;
             dtg_Nota_Credito_lineas.ScrollBars = ScrollBars.Vertical;
             dtg_Nota_Credito_lineas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dtg_Nota_Credito_lineas.Size = new Size(513, 116);
@@ -1163,20 +1176,10 @@ namespace WinFormsApp1
             txt_in_info.Size = new Size(141, 24);
             txt_in_info.TabIndex = 68;
             // 
-            // label21
-            // 
-            label21.AutoSize = true;
-            label21.BackColor = Color.FromArgb(29, 29, 31);
-            label21.ForeColor = SystemColors.ControlLight;
-            label21.Location = new Point(10, 157);
-            label21.Name = "label21";
-            label21.Size = new Size(123, 15);
-            label21.TabIndex = 77;
-            label21.Text = "Lista Notas de Credito";
-            // 
             // Form1
             // 
-            AutoScaleMode = AutoScaleMode.Inherit;
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
             AutoSize = true;
             AutoSizeMode = AutoSizeMode.GrowAndShrink;

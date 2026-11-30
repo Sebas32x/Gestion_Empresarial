@@ -595,6 +595,12 @@ namespace WinFormsApp1
             limpiarGroupboxDireccion();
         }
 
+        private void limpiarGroupboxNotaDeCredito()
+        {
+            txt_in_info.Clear();
+            ud_in_cantidad.Value = 0;
+            dtg_Nota_Credito_lineas.DataSource = null;
+        }
         private void limpiarGroupboxCliente()
         {
             txt_in_cliente_nombre.Clear();
@@ -1130,12 +1136,24 @@ namespace WinFormsApp1
                 dtg_Nota_Credito.DataSource = null;
             }
         }
+        private int ObtenerIdNotaCreditoSeleccionada()
+        {
+            if (dtg_Nota_Credito.Rows.Count > 0)
+            {
+                return (int)dtg_Nota_Credito["ID_Nota_Credito_Clientes", dtg_Nota_Credito.SelectedRows[0].Index].Value;
+            }
+            else
+            {
+
+                throw new Exception("No hay ninguna nota de credito seleccionada");
+            }
+        }
         private void cargarDataGridViewNotasDeCreditoDetalles()
         {
             //Solo ejecutar tras la cargar el dtgv de notas de credito (entidad fuerte)
-            if (dtg_Nota_Credito.Rows.Count > 0)
+            if (true)
             {
-                int id_seleccionado = (int)dtg_Nota_Credito["ID_Nota_Credito_Clientes", dtg_Nota_Credito.SelectedRows[0].Index].Value;
+                int id_seleccionado = ObtenerIdNotaCreditoSeleccionada();
 
 
                 lista_notas_credito_detalles = new logica.operaciones.operaciones_Detalle_Notas_Credito_Clientes().Listar(id_seleccionado);
@@ -1172,7 +1190,20 @@ namespace WinFormsApp1
 
         private void button6_Click(object sender, EventArgs e)
         {
+            try
+            {
+                operaciones_Notas_Credito_Clientes opNotasC = new();
 
+                opNotasC.Baja(ObtenerIdNotaCreditoSeleccionada());
+                MessageBox.Show("Operacion exitosa (^^)");
+                limpiarGroupboxNotaDeCredito();
+                cargarDataGridViewNotasDeCredito();
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show("Error durante la operacion", ex.Message);
+            }
         }
 
         private void cmb_in_producto_SelectedIndexChanged(object sender, EventArgs e)
@@ -1396,6 +1427,11 @@ namespace WinFormsApp1
                     dtg_Nota_Credito_lineas.Columns["ID_Nota_Credito_Clientes"].Visible = false;
                 }
             }
+        }
+
+        private void chc_in_seccion_nota_de_credito_CheckedChanged(object sender, EventArgs e)
+        {
+            grp_contenedor_nota_de_credito.Enabled= (bool)chc_in_seccion_nota_de_credito.Checked;
         }
     }
 }
