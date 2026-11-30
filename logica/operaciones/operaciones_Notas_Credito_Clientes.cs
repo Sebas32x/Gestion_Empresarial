@@ -14,7 +14,11 @@ namespace logica.operaciones
             ValidarOLanzar(nota);
             new sp_alta_Notas_Credito_Clientes(nota).EjecutarAlta();
         }
-
+        public void Alta(Notas_Credito_Clientes nota, out int ID_Nota_Credito_Resultante)
+        {
+            ValidarOLanzar(nota);
+            new sp_alta_Notas_Credito_Clientes(nota).EjecutarAlta(out ID_Nota_Credito_Resultante);
+        }
         public void Modificacion(Notas_Credito_Clientes nota)
         {
             ValidarOLanzar(nota);

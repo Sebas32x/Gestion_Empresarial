@@ -1200,11 +1200,11 @@ namespace WinFormsApp1
                             delta.Info = TextoONull(txt_in_info.Text);
                             lineas_para_notas_credito.Add(delta);
                             return;
-                            
+
                         }
                         else
                         {
-                            throw new Exception("La cantidad ingresada es mayor a la cantidad facturada del producto seleccionado");
+                            throw new Exception("La no puede excederse de la cantidad facturada");
                         }
                     }
                     else
@@ -1234,7 +1234,8 @@ namespace WinFormsApp1
 
                 grp_contenedor_lineas_nc.Enabled = true;
                 btn_Notas_eliminar.Enabled = false;
-
+                dtg_Nota_Credito.DataSource = new List<Notas_Credito_Clientes>() { construccion_nota_de_credito };
+                dtg_Nota_Credito.Columns["ID_Nota_Credito_Clientes"].Visible = false;
 
                 prepararLineasNotasDeCredito();
 
@@ -1261,15 +1262,41 @@ namespace WinFormsApp1
                 guardarEntidadDetalleNotaCreditoDesdeFormulario();
                 if (lineas_para_notas_credito.Count > 0)
                 {
+                    dtg_Nota_Credito_lineas.DataSource = null;
                     dtg_Nota_Credito_lineas.DataSource = lineas_para_notas_credito;
+                    dtg_Nota_Credito_lineas.Columns["ID_Detalle_Notas_Credito_Clientes"].Visible = false;
+                    dtg_Nota_Credito_lineas.Columns["ID_Nota_Credito_Clientes"].Visible = false;
                 }
             }
             catch (Exception ex)
             {
 
                 MessageBox.Show(ex.Message, "Error durante la operacion");
-                
+
             }
+        }
+
+        private void label15_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            string delta = $"dtg_nc ds: {dtg_Nota_Credito.DataSource.ToString()}  | filas: {dtg_Nota_Credito.Rows.Count}";
+            dtg_Facturas_de_ventas.Enabled = false;
+            dtg_Nota_Credito.Enabled = true;
+
+            MessageBox.Show(delta, $"Stop, look  behind");
+            dtg_Facturas_de_ventas.Enabled = true;
+            dtg_Nota_Credito.Enabled = false;
+        }
+
+        private void btn_Notas_guardar_Click(object sender, EventArgs e)
+        {
+            operaciones_Clientes opClientes = new operaciones_Clientes();
+
+            //opClientes.Alta(construccion_nota_de_credito);
         }
     }
 }

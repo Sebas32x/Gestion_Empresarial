@@ -9,5 +9,6 @@
     <BuildDependency Project="Datos/Datos.csproj" />
     <BuildDependency Project="logica/logica.csproj" />
   </Project>
+  <Project Path="vistaTests/vistaTests.csproj" Id="dea43c49-bb76-4b9e-abd2-9563a73edf92" />
   <Project Path="WinFormsApp1/vista.csproj" />
 </Solution>
