@@ -21,8 +21,8 @@ public class Notas_Credito_Clientes : AutoConstruible
     [Required(ErrorMessage = "El campo {0} es obligatorio.")]
     public DateTime Fecha { get; set; } = DateTime.Now;
 
-    [Required(ErrorMessage = "El campo {0} es obligatorio.")]
-    public int Numero_Nota_Credito { get; set; }
+    
+    public string Numero_Nota_Credito { get; set; }
 
     [Required(ErrorMessage = "El campo {0} es obligatorio.")]
     public bool Activo { get; set; } = true;

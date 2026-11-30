@@ -4,6 +4,7 @@ using logica.operaciones;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.DirectoryServices;
+using System.Runtime.CompilerServices;
 
 namespace WinFormsApp1
 {
@@ -469,6 +470,9 @@ namespace WinFormsApp1
             {
                 cmb_in_lista_de_clientes.SelectedItem = null;
 
+                rdb_in_nuevo_cliente.Checked = false;
+                rdb_in_modificar_cliente.Checked = true;
+
                 chc_in_seccion_cliente.Enabled = false;
                 chc_in_seccion_contactos.Enabled = false;
                 chc_in_seccion_direcciones.Enabled = false;
@@ -853,7 +857,7 @@ namespace WinFormsApp1
             cmb_in_lista_de_clientes.SelectedItem = null;
         }
 
-        #region voids demasiado VOIDS
+        #region voids demasiado VOIDs
         private void groupBox1_Enter(object sender, EventArgs e)
         {
 
@@ -1081,6 +1085,17 @@ namespace WinFormsApp1
             cargarDataGridViewNotasDeCredito();
         }
 
+        private void cargarDataGridViewDetalleFacturas()
+        {
+            if (ObtenerIdFacturaSeleccionada() > 0)
+            {
+                dtg_factura_detalles.DataSource = new logica.operaciones.operaciones_Detalle_Factura().Listar(ObtenerIdFacturaSeleccionada());
+            }
+            else
+            {
+                dtg_factura_detalles.DataSource = null;
+            }
+        }
         private void cargarDataGridViewFacturas()
         {
             if (ObtenerIdClienteSeleccionado() != null)
@@ -1089,6 +1104,7 @@ namespace WinFormsApp1
                 if (lista_facturas.Rows.Count > 0)
                 {
                     dtg_Facturas_de_ventas.DataSource = lista_facturas;
+                    cargarDataGridViewDetalleFacturas();
                 }
                 else lista_facturas = new();
             }
@@ -1122,11 +1138,12 @@ namespace WinFormsApp1
                 int id_seleccionado = (int)dtg_Nota_Credito["ID_Nota_Credito_Clientes", dtg_Nota_Credito.SelectedRows[0].Index].Value;
 
 
-                lista_notas_credito_detalles = new logica.operaciones.operaciones_Detalle_Notas_Credito_Clientes().Listar();
+                lista_notas_credito_detalles = new logica.operaciones.operaciones_Detalle_Notas_Credito_Clientes().Listar(id_seleccionado);
                 if (lista_notas_credito_detalles.Rows.Count > 0)
                 {
                     //MessageBox.Show("Dtg nc lineas CARGADO");
                     dtg_Nota_Credito_lineas.DataSource = lista_notas_credito_detalles;
+                    dtg_Nota_Credito_lineas.Columns["ID_Detalle_Notas_Credito_Clientes"].Visible = false;
                 }
                 else
                 {
@@ -1160,6 +1177,8 @@ namespace WinFormsApp1
 
         private void cmb_in_producto_SelectedIndexChanged(object sender, EventArgs e)
         {
+            txt_in_info.Clear();
+            ud_in_cantidad.Value = 0;
 
         }
 
@@ -1183,41 +1202,36 @@ namespace WinFormsApp1
         {
             try
             {
-                foreach (Detalle_Notas_Credito_Clientes producto_og in productos_en_factura)
+                foreach (Detalle_Notas_Credito_Clientes producto_og in productos_en_factura.ToArray())
                 {
-
                     if (producto_og.ID_Producto == (int)cmb_in_producto.SelectedValue)
                     {
-                        //linea.Cantidad = DecimalONull((int)ud_in_cantidad.SelectedItem) ?? 0;
-
-                        //dtg_Nota_Credito_lineas.Rows.Add(producto_og.ID_Producto, producto_og.Cantidad, producto_og.Unidad, producto_og.Info, producto_og.Precio_unitario, producto_og.Subtotal);
-                        //producto_og.Info = TextoONull(txt_in_info.Text);
-                        Detalle_Notas_Credito_Clientes delta = new();
-                        delta = producto_og;
-                        if (ud_in_cantidad.Value <= producto_og.Cantidad)
+                        if (ud_in_cantidad.Value > producto_og.Cantidad)
                         {
-                            delta.Cantidad = ud_in_cantidad.Value;
-                            delta.Info = TextoONull(txt_in_info.Text);
-                            lineas_para_notas_credito.Add(delta);
-                            return;
+                            throw new Exception("La cantidad no puede excederse de la cantidad facturada");
+                        }
 
-                        }
-                        else
+                        Detalle_Notas_Credito_Clientes delta = new()
                         {
-                            throw new Exception("La no puede excederse de la cantidad facturada");
-                        }
-                    }
-                    else
-                    {
+                            ID_Producto = producto_og.ID_Producto,
+                            Cantidad = ud_in_cantidad.Value,
+                            Unidad = producto_og.Unidad,
+                            Info = TextoONull(txt_in_info.Text),
+                            Precio_unitario = producto_og.Precio_unitario
+                        };
+
+                        lineas_para_notas_credito.Add(delta);
+                        return;
                     }
                 }
             }
-            catch (Exception EX)
+            catch (Exception ex)
             {
-                Console.WriteLine(EX.Message);
+                Console.WriteLine(ex.Message);
                 throw;
             }
-            throw new Exception("No se encontro el producto seleccionado en la lista de productos de la factura");
+
+            throw new Exception("No se encontró el producto seleccionado en la lista de productos de la factura");
         }
         private void btn_Notas_nueva_Click(object sender, EventArgs e)
         {
@@ -1236,6 +1250,8 @@ namespace WinFormsApp1
                 btn_Notas_eliminar.Enabled = false;
                 dtg_Nota_Credito.DataSource = new List<Notas_Credito_Clientes>() { construccion_nota_de_credito };
                 dtg_Nota_Credito.Columns["ID_Nota_Credito_Clientes"].Visible = false;
+
+                dtg_Nota_Credito_lineas.DataSource = null;
 
                 prepararLineasNotasDeCredito();
 
@@ -1290,13 +1306,96 @@ namespace WinFormsApp1
             MessageBox.Show(delta, $"Stop, look  behind");
             dtg_Facturas_de_ventas.Enabled = true;
             dtg_Nota_Credito.Enabled = false;
+
+            string epsilon = "";
+
+            foreach (Detalle_Notas_Credito_Clientes nashe in lineas_para_notas_credito)
+            {
+                epsilon += "\n ";
+                epsilon += $"{nashe.ID_Producto.ToString()} | ";
+                epsilon += $"{nashe.Cantidad.ToString()} | ";
+                epsilon += $"{nashe.Info.ToString()} | ";
+                epsilon += $"{nashe.Precio_unitario.ToString()} | ";
+                epsilon += "\n ";
+            }
+
+
+            MessageBox.Show(epsilon);
         }
 
         private void btn_Notas_guardar_Click(object sender, EventArgs e)
         {
-            operaciones_Clientes opClientes = new operaciones_Clientes();
+            try
+            {
+                operaciones_Detalle_Notas_Credito_Clientes opDetallesNC = new();
+                operaciones_Notas_Credito_Clientes opNotasC = new();
 
-            //opClientes.Alta(construccion_nota_de_credito);
+                int id_nota_credito_resultante;
+                opNotasC.Alta(construccion_nota_de_credito, out id_nota_credito_resultante);
+
+                foreach (Detalle_Notas_Credito_Clientes linea in lineas_para_notas_credito)
+                {
+                    linea.ID_Nota_Credito_Clientes = id_nota_credito_resultante;
+                    opDetallesNC.Alta(linea);
+                }
+
+                MessageBox.Show("Nota de credito cargada con exito ¡Succes!");
+                dtg_Nota_Credito.DataSource = null;
+                dtg_Nota_Credito_lineas.DataSource = null;
+                cargarLosDataGridView();
+                grp_contenedor_lineas_nc.Enabled = false;
+            }
+            catch (Exception ex)
+            {
+
+                MessageBox.Show(ex.Message, "Error durante la operacion");
+            }
+
+
+        }
+
+        private void dtg_Nota_Credito_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            cargarDataGridViewNotasDeCreditoDetalles();
+        }
+
+        private void dtg_Facturas_de_ventas_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            cargarDataGridViewDetalleFacturas();
+        }
+
+        private void btn_Notas_eliminar_linea_Click(object sender, EventArgs e)
+        {
+            if (dtg_Nota_Credito_lineas.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Seleccione una línea para eliminar.", "Aviso");
+                return;
+            }
+
+            DataGridViewRow filaSeleccionada = dtg_Nota_Credito_lineas.SelectedRows[0];
+
+            if (filaSeleccionada.IsNewRow)
+            {
+                return;
+            }
+
+            if (filaSeleccionada.DataBoundItem is Detalle_Notas_Credito_Clientes lineaSeleccionada)
+            {
+                lineas_para_notas_credito.Remove(lineaSeleccionada);
+
+                dtg_Nota_Credito_lineas.DataSource = null;
+                dtg_Nota_Credito_lineas.DataSource = lineas_para_notas_credito;
+
+                if (dtg_Nota_Credito_lineas.Columns.Contains("ID_Detalle_Notas_Credito_Clientes"))
+                {
+                    dtg_Nota_Credito_lineas.Columns["ID_Detalle_Notas_Credito_Clientes"].Visible = false;
+                }
+
+                if (dtg_Nota_Credito_lineas.Columns.Contains("ID_Nota_Credito_Clientes"))
+                {
+                    dtg_Nota_Credito_lineas.Columns["ID_Nota_Credito_Clientes"].Visible = false;
+                }
+            }
         }
     }
 }

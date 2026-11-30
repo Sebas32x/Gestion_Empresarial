@@ -29,8 +29,12 @@ namespace WinFormsApp1
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
             txt_in_direccion_pais = new TextBox();
             txt_in_direcion_calle = new TextBox();
             txt_in_direccion_altura = new TextBox();
@@ -94,15 +98,17 @@ namespace WinFormsApp1
             chc_in_seccion_cliente = new CheckBox();
             timer_proceso_nuevo_cliente = new System.Windows.Forms.Timer(components);
             grp_contenedor_nota_de_credito = new GroupBox();
+            label17 = new Label();
             panel1 = new Panel();
             button3 = new Button();
             dtg_Facturas_de_ventas = new DataGridView();
             dtg_Nota_Credito = new DataGridView();
-            dataGridView1 = new DataGridView();
+            dtg_factura_detalles = new DataGridView();
             btn_Notas_guardar = new Button();
             btn_Notas_eliminar = new Button();
             btn_Notas_nueva = new Button();
             grp_contenedor_lineas_nc = new GroupBox();
+            label19 = new Label();
             dtg_Nota_Credito_lineas = new DataGridView();
             ud_in_cantidad = new NumericUpDown();
             cmb_in_producto = new ComboBox();
@@ -111,6 +117,7 @@ namespace WinFormsApp1
             txt_in_info = new TextBox();
             splistarNotasCreditoClientesBindingSource = new BindingSource(components);
             timer1 = new System.Windows.Forms.Timer(components);
+            label21 = new Label();
             grp_contenedor_cliente.SuspendLayout();
             grp_contenedor_direccion.SuspendLayout();
             grp_contenedor_contacto.SuspendLayout();
@@ -119,7 +126,7 @@ namespace WinFormsApp1
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dtg_Facturas_de_ventas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dtg_Nota_Credito).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dtg_factura_detalles).BeginInit();
             grp_contenedor_lineas_nc.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dtg_Nota_Credito_lineas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ud_in_cantidad).BeginInit();
@@ -868,22 +875,34 @@ namespace WinFormsApp1
             // 
             grp_contenedor_nota_de_credito.BackColor = Color.Transparent;
             grp_contenedor_nota_de_credito.BackgroundImageLayout = ImageLayout.None;
+            grp_contenedor_nota_de_credito.Controls.Add(label17);
             grp_contenedor_nota_de_credito.Controls.Add(panel1);
-            grp_contenedor_nota_de_credito.ForeColor = SystemColors.HighlightText;
+            grp_contenedor_nota_de_credito.ForeColor = SystemColors.ActiveCaptionText;
             grp_contenedor_nota_de_credito.Location = new Point(8, 264);
             grp_contenedor_nota_de_credito.Name = "grp_contenedor_nota_de_credito";
             grp_contenedor_nota_de_credito.Size = new Size(1012, 393);
             grp_contenedor_nota_de_credito.TabIndex = 56;
             grp_contenedor_nota_de_credito.TabStop = false;
-            grp_contenedor_nota_de_credito.Text = "Notas de Credito a Clientes";
             grp_contenedor_nota_de_credito.Enter += groupBox1_Enter;
+            // 
+            // label17
+            // 
+            label17.AutoSize = true;
+            label17.BackColor = Color.FromArgb(29, 29, 31);
+            label17.ForeColor = SystemColors.ControlLight;
+            label17.Location = new Point(7, 1);
+            label17.Name = "label17";
+            label17.Size = new Size(150, 15);
+            label17.TabIndex = 58;
+            label17.Text = "Notas de Credito a Clientes";
             // 
             // panel1
             // 
+            panel1.Controls.Add(label21);
             panel1.Controls.Add(button3);
             panel1.Controls.Add(dtg_Facturas_de_ventas);
             panel1.Controls.Add(dtg_Nota_Credito);
-            panel1.Controls.Add(dataGridView1);
+            panel1.Controls.Add(dtg_factura_detalles);
             panel1.Controls.Add(btn_Notas_guardar);
             panel1.Controls.Add(btn_Notas_eliminar);
             panel1.Controls.Add(btn_Notas_nueva);
@@ -897,7 +916,7 @@ namespace WinFormsApp1
             // 
             // button3
             // 
-            button3.Location = new Point(159, 145);
+            button3.Location = new Point(137, 132);
             button3.Name = "button3";
             button3.Size = new Size(75, 23);
             button3.TabIndex = 75;
@@ -913,25 +932,26 @@ namespace WinFormsApp1
             dtg_Facturas_de_ventas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dtg_Facturas_de_ventas.BackgroundColor = Color.DarkSlateGray;
             dtg_Facturas_de_ventas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = SystemColors.Window;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle1.ForeColor = SystemColors.ControlLight;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.False;
-            dtg_Facturas_de_ventas.DefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = SystemColors.Window;
+            dataGridViewCellStyle7.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle7.ForeColor = SystemColors.ControlLight;
+            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.False;
+            dtg_Facturas_de_ventas.DefaultCellStyle = dataGridViewCellStyle7;
             dtg_Facturas_de_ventas.Location = new Point(3, 0);
             dtg_Facturas_de_ventas.Name = "dtg_Facturas_de_ventas";
             dtg_Facturas_de_ventas.ReadOnly = true;
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dtg_Facturas_de_ventas.RowsDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle8.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle8.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
+            dtg_Facturas_de_ventas.RowsDefaultCellStyle = dataGridViewCellStyle8;
             dtg_Facturas_de_ventas.ScrollBars = ScrollBars.Vertical;
             dtg_Facturas_de_ventas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dtg_Facturas_de_ventas.Size = new Size(474, 98);
             dtg_Facturas_de_ventas.TabIndex = 0;
+            dtg_Facturas_de_ventas.CellClick += dtg_Facturas_de_ventas_CellClick;
             dtg_Facturas_de_ventas.CellContentClick += dataGridView1_CellContentClick;
             // 
             // dtg_Nota_Credito
@@ -942,28 +962,51 @@ namespace WinFormsApp1
             dtg_Nota_Credito.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dtg_Nota_Credito.BackgroundColor = Color.DarkSlateGray;
             dtg_Nota_Credito.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = Color.LemonChiffon;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle9.ForeColor = SystemColors.ControlLight;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.False;
+            dtg_Nota_Credito.DefaultCellStyle = dataGridViewCellStyle9;
             dtg_Nota_Credito.Location = new Point(3, 174);
             dtg_Nota_Credito.MultiSelect = false;
             dtg_Nota_Credito.Name = "dtg_Nota_Credito";
             dtg_Nota_Credito.ReadOnly = true;
             dtg_Nota_Credito.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            dtg_Nota_Credito.RowsDefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle10.ForeColor = SystemColors.ControlText;
+            dtg_Nota_Credito.RowsDefaultCellStyle = dataGridViewCellStyle10;
             dtg_Nota_Credito.ScrollBars = ScrollBars.Vertical;
             dtg_Nota_Credito.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dtg_Nota_Credito.Size = new Size(476, 116);
             dtg_Nota_Credito.TabIndex = 63;
+            dtg_Nota_Credito.CellClick += dtg_Nota_Credito_CellClick;
             dtg_Nota_Credito.CellContentClick += dtg_Nota_Credito_CellContentClick;
             // 
-            // dataGridView1
+            // dtg_factura_detalles
             // 
-            dataGridView1.BackgroundColor = Color.DarkSlateGray;
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Location = new Point(479, 0);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.RowsDefaultCellStyle = dataGridViewCellStyle2;
-            dataGridView1.ScrollBars = ScrollBars.Vertical;
-            dataGridView1.Size = new Size(519, 98);
-            dataGridView1.TabIndex = 74;
+            dtg_factura_detalles.AllowUserToAddRows = false;
+            dtg_factura_detalles.AllowUserToDeleteRows = false;
+            dtg_factura_detalles.BackgroundColor = Color.DarkSlateGray;
+            dtg_factura_detalles.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = SystemColors.InactiveCaption;
+            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle11.ForeColor = SystemColors.ControlLight;
+            dataGridViewCellStyle11.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.False;
+            dtg_factura_detalles.DefaultCellStyle = dataGridViewCellStyle11;
+            dtg_factura_detalles.Enabled = false;
+            dtg_factura_detalles.Location = new Point(479, 0);
+            dtg_factura_detalles.MultiSelect = false;
+            dtg_factura_detalles.Name = "dtg_factura_detalles";
+            dtg_factura_detalles.ReadOnly = true;
+            dtg_factura_detalles.RowsDefaultCellStyle = dataGridViewCellStyle10;
+            dtg_factura_detalles.ScrollBars = ScrollBars.Vertical;
+            dtg_factura_detalles.Size = new Size(519, 98);
+            dtg_factura_detalles.TabIndex = 74;
             // 
             // btn_Notas_guardar
             // 
@@ -998,9 +1041,9 @@ namespace WinFormsApp1
             btn_Notas_nueva.FlatStyle = FlatStyle.Flat;
             btn_Notas_nueva.Font = new Font("Leelawadee UI", 11.25F, FontStyle.Bold);
             btn_Notas_nueva.ForeColor = SystemColors.ButtonFace;
-            btn_Notas_nueva.Location = new Point(4, 98);
+            btn_Notas_nueva.Location = new Point(6, 98);
             btn_Notas_nueva.Name = "btn_Notas_nueva";
-            btn_Notas_nueva.Size = new Size(473, 28);
+            btn_Notas_nueva.Size = new Size(469, 27);
             btn_Notas_nueva.TabIndex = 65;
             btn_Notas_nueva.Text = "Nueva nota de credito sobre factura seleccionada";
             btn_Notas_nueva.UseVisualStyleBackColor = false;
@@ -1008,6 +1051,7 @@ namespace WinFormsApp1
             // 
             // grp_contenedor_lineas_nc
             // 
+            grp_contenedor_lineas_nc.Controls.Add(label19);
             grp_contenedor_lineas_nc.Controls.Add(dtg_Nota_Credito_lineas);
             grp_contenedor_lineas_nc.Controls.Add(ud_in_cantidad);
             grp_contenedor_lineas_nc.Controls.Add(cmb_in_producto);
@@ -1020,8 +1064,18 @@ namespace WinFormsApp1
             grp_contenedor_lineas_nc.Size = new Size(517, 212);
             grp_contenedor_lineas_nc.TabIndex = 73;
             grp_contenedor_lineas_nc.TabStop = false;
-            grp_contenedor_lineas_nc.Text = "Lineas de Nota de credito";
             grp_contenedor_lineas_nc.Enter += groupBox1_Enter_2;
+            // 
+            // label19
+            // 
+            label19.AutoSize = true;
+            label19.BackColor = Color.FromArgb(29, 29, 31);
+            label19.ForeColor = SystemColors.ControlLight;
+            label19.Location = new Point(6, 0);
+            label19.Name = "label19";
+            label19.Size = new Size(151, 15);
+            label19.TabIndex = 76;
+            label19.Text = "Lineas de la nota de credito";
             // 
             // dtg_Nota_Credito_lineas
             // 
@@ -1031,12 +1085,20 @@ namespace WinFormsApp1
             dtg_Nota_Credito_lineas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dtg_Nota_Credito_lineas.BackgroundColor = Color.DarkSlateGray;
             dtg_Nota_Credito_lineas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = SystemColors.Window;
+            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle12.ForeColor = SystemColors.ControlLight;
+            dataGridViewCellStyle12.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle12.WrapMode = DataGridViewTriState.False;
+            dtg_Nota_Credito_lineas.DefaultCellStyle = dataGridViewCellStyle12;
             dtg_Nota_Credito_lineas.Location = new Point(2, 17);
             dtg_Nota_Credito_lineas.MultiSelect = false;
             dtg_Nota_Credito_lineas.Name = "dtg_Nota_Credito_lineas";
             dtg_Nota_Credito_lineas.ReadOnly = true;
             dtg_Nota_Credito_lineas.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-            dtg_Nota_Credito_lineas.RowsDefaultCellStyle = dataGridViewCellStyle2;
+            dtg_Nota_Credito_lineas.RowsDefaultCellStyle = dataGridViewCellStyle10;
             dtg_Nota_Credito_lineas.ScrollBars = ScrollBars.Vertical;
             dtg_Nota_Credito_lineas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dtg_Nota_Credito_lineas.Size = new Size(513, 116);
@@ -1076,6 +1138,7 @@ namespace WinFormsApp1
             btn_Notas_eliminar_linea.TabIndex = 70;
             btn_Notas_eliminar_linea.Text = "Eliminar linea seleccionada";
             btn_Notas_eliminar_linea.UseVisualStyleBackColor = false;
+            btn_Notas_eliminar_linea.Click += btn_Notas_eliminar_linea_Click;
             // 
             // btn_Notas_añadir_linea
             // 
@@ -1099,6 +1162,17 @@ namespace WinFormsApp1
             txt_in_info.Name = "txt_in_info";
             txt_in_info.Size = new Size(141, 24);
             txt_in_info.TabIndex = 68;
+            // 
+            // label21
+            // 
+            label21.AutoSize = true;
+            label21.BackColor = Color.FromArgb(29, 29, 31);
+            label21.ForeColor = SystemColors.ControlLight;
+            label21.Location = new Point(10, 157);
+            label21.Name = "label21";
+            label21.Size = new Size(123, 15);
+            label21.TabIndex = 77;
+            label21.Text = "Lista Notas de Credito";
             // 
             // Form1
             // 
@@ -1127,10 +1201,12 @@ namespace WinFormsApp1
             groupBox3.ResumeLayout(false);
             groupBox3.PerformLayout();
             grp_contenedor_nota_de_credito.ResumeLayout(false);
+            grp_contenedor_nota_de_credito.PerformLayout();
             panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dtg_Facturas_de_ventas).EndInit();
             ((System.ComponentModel.ISupportInitialize)dtg_Nota_Credito).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dtg_factura_detalles).EndInit();
             grp_contenedor_lineas_nc.ResumeLayout(false);
             grp_contenedor_lineas_nc.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dtg_Nota_Credito_lineas).EndInit();
@@ -1218,7 +1294,10 @@ namespace WinFormsApp1
         private GroupBox grp_contenedor_lineas_nc;
         private NumericUpDown ud_in_cantidad;
         private System.Windows.Forms.Timer timer1;
-        private DataGridView dataGridView1;
+        private DataGridView dtg_factura_detalles;
         private Button button3;
+        private Label label17;
+        private Label label19;
+        private Label label21;
     }
 }
